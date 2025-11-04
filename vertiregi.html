@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url(bg.jpg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .page {
+      display: none;
+      background: rgba(98, 104, 169, 0.647);
+      padding: 59px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      width: 320px;
+      text-align: center;
+    }
+
+    #page2 {
+        background-color: rgba(116, 133, 159, 0.647);
+    }
+
+    .active {
+      display: block;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #206dd1;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    h1{
+      background-color: #43318f;
+      color: rgb(189, 153, 153);
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    p{
+        background-color: #5a4475;
+      color: rgb(195, 149, 149);
+      padding: 10px 18px;
+      border: none;
+      border-radius: p8x;
+      cursor: pointer;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="page1" class="page active">
+    <h1>VertechX</h1>
+    <p style="font-weight: 900;">CLICK THE REGISTER JOIN</p>
+    <button onclick="showPage(2)">Register</button>
+  </div>
+  <div id="page2" class="page">
+    <h1 style="background-color: #7272a9; color: #333;">Student Details</h1>
+    <form id="regForm" onsubmit="submitForm(event)">
+      <label>Name:</label>
+      <input type="text" name="name" required>
+
+      <label>USN:</label>
+      <input type="text" name="usn" required>
+
+      <label>Date of Birth:</label>
+      <input type="date" name="dob" required>
+
+      <label>Email:</label>
+      <input type="email" name="email" required>
+
+      <div>
+        <button type="reset">Reset</button>
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+  <div id="page3" class="page">
+    <h1>REGISTERED</h1>
+    <P>
+        GLAD TO HAVE U IN THE EVENT 🎉
+    </P>
+  </div>
+
+  <script>
+    function showPage(pageNum) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById('page' + pageNum).classList.add('active');
+    }
+
+    function submitForm(event) {
+      event.preventDefault();
+      showPage(3); 
+    }
+  </script>
+</body>
+</html>
